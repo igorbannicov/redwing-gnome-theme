@@ -1,0 +1,12 @@
+#!/bin/sh
+# Follow the system light/dark switch with the GTK3 and Shell themes
+apply() {
+    case "$(gsettings get org.gnome.desktop.interface color-scheme)" in
+        *dark*) theme=Redwing-Dark ;;
+        *)      theme=Redwing ;;
+    esac
+    gsettings set org.gnome.desktop.interface gtk-theme "$theme"
+    dconf write /org/gnome/shell/extensions/user-theme/name "'$theme'"
+}
+apply
+gsettings monitor org.gnome.desktop.interface color-scheme | while read -r _; do apply; done

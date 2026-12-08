@@ -1,0 +1,65 @@
+/* Redwing theme for GNOME Shell on top of Ubuntu's (generated, edit src/shell.css) */
+@import url("resource:///org/gnome/shell/theme/Yaru/@shell_base@");
+
+stage { -st-accent-color: @accent@; -st-accent-fg-color: #ffffff; }
+
+/* Ubuntu forces a black panel with !important */
+#panel, #panel:overview { background-color: @frame_top@ !important; color: @ink@; }
+#panel .panel-button, #panel .panel-button.clock-display, #panel .system-status-icon { color: @ink@ !important; }
+#panel .panel-button#panelActivities .workspace-dot { background-color: @ink@ !important; }
+
+.popup-menu-content, .quick-settings, .candidate-popup-content {
+  background-color: @body_top@;
+  border: 1px solid @groove@;
+  border-radius: 8px;
+  color: @ink@;
+}
+.popup-menu-item { color: @ink@; border-radius: 0; }
+.popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item.selected { background-color: @card_bottom@; color: @ink@; }
+.popup-sub-menu { background-color: @screen_bottom@; }
+
+.quick-toggle-menu, .message, .events-button, .world-clocks-button, .weather-button, .calendar, .datemenu-today-button {
+  background-color: @card_top@;
+  border: 1px solid @groove@;
+  border-radius: 8px;
+  color: @ink@;
+}
+.calendar .calendar-day, .calendar .calendar-day-heading, .calendar .calendar-month-label,
+.datemenu-today-button .day-label, .datemenu-today-button .date-label, .message-list-placeholder,
+.message .message-title, .message .message-body, .message .message-source-title { color: @ink@; }
+.calendar .calendar-day.calendar-today { background-color: @accent@; color: #ffffff; border-radius: 0; }
+
+.quick-toggle, .quick-toggle-has-menu .quick-toggle, .quick-toggle-menu-button,
+.button, .quick-settings .icon-button, .modal-dialog-button {
+  border-radius: 0;
+  background-color: @card_bottom@;
+  background-gradient-direction: vertical;
+  background-gradient-start: @card_top@;
+  background-gradient-end: @card_bottom@;
+  border: 1px solid @groove@;
+  color: @ink@;
+}
+.quick-toggle:checked, .quick-toggle-has-menu .quick-toggle:checked, .quick-toggle-menu-button:checked,
+.button:checked, .button.default {
+  background-color: @accent_bottom@;
+  background-gradient-start: @accent_top@;
+  background-gradient-end: @accent_bottom@;
+  border-color: @accent_bottom@;
+  color: #ffffff;
+}
+
+.slider { color: @ink@; -barlevel-background-color: @groove@; -barlevel-active-background-color: @accent@; }
+
+.toggle-switch { background-color: @red@; }
+.toggle-switch:checked { background-color: @green@; }
+
+.modal-dialog, .notification-banner, .osd-window, .switcher-list {
+  background-color: @body_top@;
+  border: 1px solid @groove@;
+  border-radius: 8px;
+  color: @ink@;
+}
+
+.calendar .calendar-day, .calendar .calendar-day-heading, .calendar .calendar-month-label,
+.calendar .calendar-month-header .pager-button { background-color: transparent; border-color: transparent; background-gradient-direction: none; }
+.calendar .calendar-day.calendar-today { background-color: @accent@; }

@@ -1,0 +1,11 @@
+[Unit]
+Description=Redwing theme follows the system light/dark switch
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/redwing-theme-switch
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

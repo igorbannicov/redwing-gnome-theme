@@ -1,0 +1,79 @@
+/* Redwing theme for GTK4 / libadwaita (generated, edit src/gtk4.css) */
+:root {
+@light@}
+@media (prefers-color-scheme: dark) {
+:root {
+@dark@}
+}
+
+:root {
+  --accent-bg-color: var(--rw-accent);
+  --accent-fg-color: #ffffff;
+  --accent-color: var(--rw-accent);
+  --window-bg-color: var(--rw-body-top);
+  --window-fg-color: var(--rw-ink);
+  --view-bg-color: var(--rw-screen-bottom);
+  --view-fg-color: var(--rw-ink);
+  --headerbar-bg-color: var(--rw-frame-top);
+  --headerbar-fg-color: var(--rw-ink);
+  --headerbar-backdrop-color: var(--rw-body-top);
+  --headerbar-shade-color: var(--rw-groove);
+  --sidebar-bg-color: var(--rw-frame-top);
+  --sidebar-fg-color: var(--rw-ink);
+  --sidebar-backdrop-color: var(--rw-body-top);
+  --secondary-sidebar-bg-color: var(--rw-body-bottom);
+  --secondary-sidebar-fg-color: var(--rw-ink);
+  --card-bg-color: var(--rw-card-top);
+  --card-fg-color: var(--rw-ink);
+  --dialog-bg-color: var(--rw-body-top);
+  --dialog-fg-color: var(--rw-ink);
+  --popover-bg-color: var(--rw-card-top);
+  --popover-fg-color: var(--rw-ink);
+  --success-bg-color: var(--rw-green);
+  --destructive-bg-color: var(--rw-red);
+  --error-bg-color: var(--rw-red);
+  --warning-bg-color: var(--rw-amber);
+}
+
+headerbar {
+  background-image: linear-gradient(var(--rw-frame-top), var(--rw-frame-bottom));
+  box-shadow: inset 0 -1px var(--rw-groove);
+}
+
+button:not(.flat):not(.circular):not(.suggested-action):not(.destructive-action):not(:checked),
+dropdown > button {
+  border-radius: 0;
+  background-image: linear-gradient(var(--rw-card-top), var(--rw-card-bottom));
+  box-shadow: inset 0 0 0 1px var(--rw-groove), 0 1px 2px rgb(0 0 0 / 0.18);
+}
+
+button:not(.flat):not(.circular):checked,
+button.suggested-action {
+  border-radius: 0;
+  color: #ffffff;
+  background-image: linear-gradient(var(--rw-accent-top), var(--rw-accent-bottom));
+}
+
+button.destructive-action { border-radius: 0; background-color: var(--rw-red); color: #ffffff; }
+window windowcontrols > button:not(.a):not(.b):not(.c):not(.d):not(.e) { background-image: none; box-shadow: none; }
+
+entry, spinbutton {
+  border-radius: 0;
+  background-color: var(--rw-screen-bottom);
+  box-shadow: inset 0 0 0 1px var(--rw-groove);
+}
+entry:focus-within, spinbutton:focus-within { box-shadow: inset 0 0 0 1px var(--rw-accent); }
+
+scale > trough, progressbar > trough, levelbar > trough { border-radius: 0; background-color: var(--rw-groove); }
+scale > trough > highlight, progressbar > trough > progress { border-radius: 0; background-color: var(--rw-accent); }
+scale > trough > slider {
+  border-radius: 2px;
+  background-image: linear-gradient(var(--rw-card-top), var(--rw-card-bottom));
+  box-shadow: 0 0 0 1px var(--rw-groove), 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+/* on = green, off = red, as the POWER buttons in our plugins */
+switch { background-color: var(--rw-red); }
+switch:checked { background-color: var(--rw-green); }
+
+.card, list.boxed-list, popover > contents { border-radius: 8px; }

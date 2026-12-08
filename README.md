@@ -11,7 +11,7 @@ Ubuntu's Yaru stylesheet, so other distributions need another `@import` in `src/
 
 ## Install
 
-Needs Python 3 and the User Themes extension (`gnome-shell-extensions`).
+Needs Python 3, the User Themes extension (`gnome-shell-extensions`) and the Papirus icons (`papirus-icon-theme`).
 
     ./install.sh
 
@@ -20,6 +20,11 @@ kept as `gtk.css.before-redwing`) and starts a small user service that follows t
 Restart open applications to see it.
 
 `./uninstall.sh` puts the previous GTK theme back.
+
+## Icons
+
+`build.py` repaints the Papirus folders of your system into `~/.local/share/icons/Redwing`: graphite, with a thin
+red sheet. Everything else comes from Papirus. No icon files are kept in this repository.
 
 ## Limits
 

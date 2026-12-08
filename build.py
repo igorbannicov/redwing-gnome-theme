@@ -44,3 +44,39 @@ def variables(palette):
 
 write(HOME / ".config/gtk-4.0/gtk.css",
       fill("gtk4.css", {"light": variables(LIGHT), "dark": variables(DARK)}))
+
+
+# Icons: the red Papirus folders repainted in graphite, with the logo red left only on the sheet peeking out
+PAPIRUS = Path("/usr/share/icons/Papirus")
+# back, front, sheet, emblem
+FOLDER = {"#bf4b4b": "#2c2d33", "#e25252": "#585a64", "#e4e4e4": "#d83020", "#4f1d1d": "#f0ebe3"}
+
+
+def icons():
+    root = HOME / ".local/share/icons/Redwing"
+    sizes = (16, 22, 24, 32, 48, 64)
+    for size in sizes:
+        places = PAPIRUS / f"{size}x{size}/places"
+        for icon in places.glob("*.svg"):
+            # every name that ends up at a blue (default) folder, aliases included
+            real = icon.resolve().name
+            if not re.search(r"-blue[-.]", real):
+                continue
+            svg = (places / real.replace("-blue", "-red")).read_text()
+            if real.startswith("user-blue-desktop"):
+                svg = svg.replace("#e4e4e4", "#f0ebe3")
+            svg = re.sub("|".join(FOLDER), lambda m: FOLDER[m[0]], svg)
+            write(root / f"{size}x{size}/places" / icon.name, svg)
+        # the purple "network" globe in the same graphite
+        if size > 16:
+            write(root / f"{size}x{size}/places/network-workgroup.svg",
+                  (places / "network-workgroup.svg").read_text().replace("#a041cf", FOLDER["#e25252"]))
+    dirs = [f"{s}x{s}/places" for s in sizes]
+    write(root / "index.theme", "[Icon Theme]\nName=Redwing\nInherits=Papirus,breeze,hicolor\n"
+          f"Directories={','.join(dirs)}\n" +
+          "".join(f"\n[{d}]\nSize={s}\nContext=Places\nType=Fixed\n" if s < 64 else
+                  f"\n[{d}]\nSize={s}\nMinSize=64\nMaxSize=512\nContext=Places\nType=Scalable\n"
+                  for d, s in zip(dirs, sizes)))
+
+
+icons()
